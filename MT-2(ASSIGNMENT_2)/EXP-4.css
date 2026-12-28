@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #eef3f8;
+  font-family: Arial, sans-serif;
+}
+.booking-card {
+  width: min(520px, 100%);
+  padding: 28px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+h1 { text-align: center; }
+form { display: grid; gap: 8px; }
+label { font-weight: bold; margin-top: 6px; }
+input, select, textarea, button {
+  width: 100%;
+  padding: 9px;
+  font: inherit;
+}
+.buttons { display: flex; gap: 10px; margin-top: 10px; }
+button { background: #0066cc; color: white; border: none; cursor: pointer; }
+button.secondary { background: #666; }
