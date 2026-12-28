@@ -3,27 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-commerce Navbar</title>
-  <link rel="stylesheet" href="exp10style.css">
+  <title>Hotel Room Booking Form</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <div class="logo">ShopEase</div>
-    <ul class="nav-links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Products</a></li>
-      <li><a href="#">Categories</a></li>
-      <li><a href="#">Deals</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
-    <div class="actions">
-      <a href="#">Cart 🛒</a>
-      <a href="#">Login</a>
-    </div>
-  </nav>
-  <section>
-    <h1>Welcome to ShopEase!</h1>
-    <p>Your one-stop destination for all shopping needs.</p>
-  </section>
+  <main class="booking-card">
+    <h1>Hotel Room Booking Form</h1>
+    <form action="#" method="post">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="checkin">Check-in Date:</label>
+      <input type="date" id="checkin" name="checkin">
+
+      <label for="checkout">Check-out Date:</label>
+      <input type="date" id="checkout" name="checkout">
+
+      <label for="room">Room Type:</label>
+      <select id="room" name="room">
+        <option value="single">Single Room</option>
+        <option value="double">Double Room</option>
+        <option value="deluxe">Deluxe Room</option>
+        <option value="suite">Suite</option>
+      </select>
+      
+      <label for="guests">Number of Guests:</label>
+      <input type="number" id="guests" name="guests" min="1" max="10">
+
+      <label for="requests">Special Requests:</label>
+      <textarea id="requests" name="requests" rows="4"></textarea>
+
+      <div class="buttons">
+        <button type="submit">Book Now</button>
+        <button type="reset" class="secondary">Reset Form</button>
+      </div>
+    </form>
+  </main>
 </body>
 </html>
