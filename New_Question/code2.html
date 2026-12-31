@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Form Builder</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:30px auto;padding:0 15px;background:#fff;color:#1d2433}h1{color:#1f4e99}input,select,textarea{display:block;width:100%;box-sizing:border-box;padding:8px;margin:4px 0 12px}input[type=radio],input[type=checkbox]{display:inline;width:auto}button,input[type=submit]{background:#1f4e99;color:#fff;border:0;padding:10px 18px;width:auto;cursor:pointer}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:8px}nav a{margin-right:15px}</style>
+</head>
+<body>
+<h1>Simple Form Builder</h1>
+<input id="n" placeholder="Field label">
+<select id="k"><option>text</option><option>email</option><option>number</option><option>date</option></select>
+<button onclick="make()">Add field</button>
+<h2>Your form</h2>
+<form id="f"></form>
+<script>
+function make(){
+ if(!n.value.trim()) return;
+ const label=document.createElement("label"), i=document.createElement("input");
+ label.textContent=n.value; i.type=k.value;
+ label.appendChild(i); f.appendChild(label); n.value="";
+}
+</script>
+</body>
+</html>
