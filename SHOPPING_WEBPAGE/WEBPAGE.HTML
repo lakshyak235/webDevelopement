@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BazaarBox – Online Store</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Verdana, sans-serif; background: #f3f7f5; color: #17302a; }
+  header { background: #0f5c4d; color: #fff; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 14px 20px; }
+  header h1 { font-size: 22px; }
+  #search { flex: 1; min-width: 180px; padding: 11px 16px; border: 0; border-radius: 24px; }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 20px; padding: 9px 16px; background: #ffd23f; color: #17302a; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+  nav button { background: #fff; border: 1px solid #0f5c4d; }
+  nav button.on { background: #0f5c4d; color: #fff; }
+  .banner { margin: 0 20px; padding: 36px 24px; border-radius: 12px; background: #ffd23f; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; padding: 20px; }
+  article { background: #fff; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .pic { font-size: 64px; text-align: center; padding: 18px; background: #e6f0ec; border-radius: 8px; }
+  article h3 { font-size: 15px; }
+  #cart { background: #fff; margin: 0 20px 20px; padding: 18px; border-radius: 12px; }
+  #cart li { margin: 8px 0; }
+  footer { background: #17302a; color: #fff; text-align: center; padding: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BazaarBox</h1>
+  <input id="search" placeholder="Search products" aria-label="Search products">
+  <button onclick="document.getElementById('cart').scrollIntoView()">Cart (<span id="count">0</span>)</button>
+</header>
+
+<nav id="cats"></nav>
+
+<section class="banner">
+  <h2>New Year sale</h2>
+  <p>Good deals on electronics, books and home items.</p>
+</section>
+
+<main id="grid"></main>
+
+<section id="cart">
+  <h2>Your cart</h2>
+  <ul id="items"></ul>
+  <p><b>Total: ₹<span id="total">0</span></b></p>
+  <br>
+  <button onclick="order()">Place order</button>
+  <p id="msg"></p>
+</section>
+
+<footer>BazaarBox · Student project</footer>
+
+<script>
+const products = [
+  ["Wireless Headphones", "Electronics", 1499, "🎧"],
+  ["Smart Watch", "Electronics", 2299, "⌚"],
+  ["Laptop", "Electronics", 42999, "💻"],
+  ["C++ Guide", "Books", 399, "📘"],
+  ["Story Collection", "Books", 249, "📚"],
+  ["Table Lamp", "Home", 699, "💡"],
+  ["Coffee Mug", "Home", 199, "☕"],
+  ["Running Shoes", "Fashion", 1799, "👟"],
+  ["Backpack", "Fashion", 899, "🎒"]
+];
+let cart = [], category = "All";
+const $ = id => document.getElementById(id);
+
+function showCategories() {
+  $("cats").innerHTML = ["All", "Electronics", "Books", "Home", "Fashion"]
+    .map(c => `<button class="${c === category ? "on" : ""}" onclick="pick('${c}')">${c}</button>`).join("");
+}
+function pick(c) { category = c; showCategories(); showProducts(); }
+
+function showProducts() {
+  const q = $("search").value.toLowerCase();
+  const html = products.map((p, i) =>
+    (category === "All" || p[1] === category) && p[0].toLowerCase().includes(q)
+      ? `<article><div class="pic">${p[3]}</div><h3>${p[0]}</h3><p>₹${p[2]}</p>
+         <button onclick="addItem(${i})">Add to cart</button></article>`
+      : "").join("");
+  $("grid").innerHTML = html || "<p>No products found. Try another word.</p>";
+}
+
+function addItem(i) { cart.push(i); $("msg").textContent = ""; showCart(); }
+function removeItem(n) { cart.splice(n, 1); showCart(); }
+
+function showCart() {
+  $("items").innerHTML = cart.map((i, n) =>
+    `<li>${products[i][0]} – ₹${products[i][2]} <button onclick="removeItem(${n})">Remove</button></li>`).join("");
+  $("count").textContent = cart.length;
+  $("total").textContent = cart.reduce((sum, i) => sum + products[i][2], 0);
+}
+
+function order() {
+  const msg = cart.length ? "Order placed (demo only)." : "Your cart is empty. Add a product first.";
+  cart = [];
+  showCart();
+  $("msg").textContent = msg;
+}
+
+$("search").oninput = showProducts;
+showCategories();
+showProducts();
+</script>
+</body>
+</html>
